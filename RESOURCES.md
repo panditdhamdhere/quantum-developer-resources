@@ -71,8 +71,9 @@ Last reviewed: 2026-12-08. This is a curated map of original sources, not every 
 | [Cirq: representing noise](https://quantumai.google/cirq/noise/representing_noise) | I / Reading | Build channels and compare with ideal output. |
 | [Cirq Quantum Virtual Machine](https://quantumai.google/cirq/simulate/quantum_virtual_machine) | A / Reading | Device-like simulation and calibration data. |
 | [IBM local simulators](https://quantum.cloud.ibm.com/docs/en/guides/local-simulators) | I / Reading | Choose local simulation before remote hardware. |
-| [IBM tutorials](https://quantum.cloud.ibm.com/docs/en/tutorials) | I–A / Reading; Cloud optional | Transpilation, execution, and mitigation workflows. |
 | [Braket simulator comparison](https://docs.aws.amazon.com/braket/latest/developerguide/choose-a-simulator.html) | I / Reading; Cloud for jobs | Match simulator to task and limits. |
+
+See also the [Qiskit tutorials](#sdks-and-simulators) for hardware workflows.
 
 For a benchmark, record circuit, shots, device or simulator, noise model, transpilation settings, runtime definition, and a comparable classical baseline. A small demonstration does not establish quantum advantage.
 
@@ -83,15 +84,17 @@ For a benchmark, record circuit, shots, device or simulator, noise model, transp
 | [IBM: Foundations of Quantum Error Correction](https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/index) | I–A / Reading | Codes, syndrome measurements, and fault tolerance. |
 | [Stim](https://github.com/quantumlib/Stim/blob/main/README.md) | A / Reading | Stabilizer simulation and detector error models. |
 | [PyMatching](https://github.com/oscarhiggott/PyMatching) | A / Reading | Decode syndrome data with minimum-weight matching. |
-| [Microsoft Resource Estimator](https://learn.microsoft.com/en-us/azure/quantum/quickstart-microsoft-resources-estimator) | A / Reading | Estimate resources under explicit assumptions. |
+
+For fault-tolerant projections, see [cloud and resource estimation](#cloud-and-resource-estimation).
 
 ## Machine learning
 
 | Resource | Level / access | Use it for |
 | --- | --- | --- |
 | [IBM: Quantum Machine Learning](https://quantum.cloud.ibm.com/learning/en/courses/quantum-machine-learning/introduction) | I / Reading | Core concepts and limits of QML. |
-| [PennyLane demonstrations](https://pennylane.ai/demonstrations/) | I–A / Reading | Variational circuits, gradients, and hybrid examples. |
 | [IBM: Variational Algorithm Design](https://quantum.cloud.ibm.com/learning/en/courses/variational-algorithm-design/index) | I–A / Reading | Ansatz design, optimization, and evaluation. |
+
+For runnable hybrid examples, see [PennyLane demonstrations](#sdks-and-simulators).
 
 Compare a QML model with a simple classical model on the same data split. Report width, depth, shots, optimizer budget, and uncertainty.
 
@@ -99,29 +102,29 @@ Compare a QML model with a simple classical model on the same data split. Report
 
 | Resource | Level / access | Use it for |
 | --- | --- | --- |
-| [QuTiP tutorials](https://qutip.org/qutip-tutorials/) | I–A / Reading | Time evolution and open-system models. |
 | [OpenFermion](https://github.com/quantumlib/OpenFermion) | A / Reading | Fermionic operators and electronic structure. |
 | [IBM: Quantum Chemistry with VQE](https://quantum.cloud.ibm.com/learning/en/courses/quantum-chem-with-vqe) | I–A / Reading | Map a small chemistry problem to VQE. |
-| [MIT Quantum Physics I](https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/) | I / Reading | Physical interpretation and mathematical background. |
+
+See [prerequisites](#prerequisites) for physics background and [QuTiP tutorials](#sdks-and-simulators) for dynamics examples.
 
 ## Languages and interoperability
 
 | Resource | Level / access | Use it for |
 | --- | --- | --- |
-| [OpenQASM 3](https://openqasm.com/versions/3.0/intro.html) | A / Reading | Circuit interchange and classical control. |
 | [QIR specification](https://github.com/qir-alliance/qir-spec) | A / Reading | LLVM-based quantum intermediate representation. |
-| [Q# first program](https://learn.microsoft.com/en-us/training/modules/qsharp-create-first-quantum-development-kit/) | B / Reading | Language-first quantum programming. |
-| [CUDA-Q](https://nvidia.github.io/cuda-quantum/latest/using/basics/run_kernel.html) | I / Reading | Hybrid quantum-classical kernels. |
+
+See [OpenQASM 3](#algorithms-and-theory), the [Q# exercise](#courses-and-exercises), and [CUDA-Q](#sdks-and-simulators) in their primary sections.
 
 ## Cloud and resource estimation
 
 | Resource | Level / access | Use it for |
 | --- | --- | --- |
-| [IBM Quantum documentation](https://quantum.cloud.ibm.com/docs/en/guides) | I / Reading; Cloud for hardware | Account, execution, and device workflows. |
 | [Amazon Braket getting started](https://docs.aws.amazon.com/braket/latest/developerguide/braket-get-started.html) | I / Reading; Cloud for jobs | AWS setup before creating tasks. |
 | [Amazon Braket cost tracking](https://docs.aws.amazon.com/braket/latest/developerguide/braket-pricing.html) | I / Reading | Check billing guidance before jobs. |
 | [Microsoft hybrid computing concepts](https://learn.microsoft.com/en-us/azure/quantum/hybrid-computing-concepts) | I / Reading | Classical and quantum control models. |
 | [Microsoft Resource Estimator](https://learn.microsoft.com/en-us/azure/quantum/quickstart-microsoft-resources-estimator) | A / Reading | Estimates, not hardware benchmarks. |
+
+For IBM execution concepts, see the [Qiskit guides](#sdks-and-simulators).
 
 ## Research and community
 
