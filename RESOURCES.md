@@ -8,12 +8,16 @@ Last reviewed: 2026-12-08. This is a curated map of original sources, not every 
 - [Courses and exercises](#courses-and-exercises)
 - [SDKs and simulators](#sdks-and-simulators)
 - [Algorithms and theory](#algorithms-and-theory)
+- [Compilation and simulation at scale](#compilation-and-simulation-at-scale)
 - [Hardware and noise](#hardware-and-noise)
+- [Hardware modalities](#hardware-modalities)
+- [Annealing and optimization](#annealing-and-optimization)
 - [Error correction](#error-correction)
 - [Machine learning](#machine-learning)
 - [Physics and chemistry](#physics-and-chemistry)
 - [Languages and interoperability](#languages-and-interoperability)
 - [Cloud and resource estimation](#cloud-and-resource-estimation)
+- [Quantum networks](#quantum-networks)
 - [Research and community](#research-and-community)
 
 **Levels:** B = beginner, I = intermediate, A = advanced. **Access:** Reading = public learning material; Account = sign-in may be needed to save progress; Cloud = account, charges, or access restrictions may apply. Check current terms before launching jobs.
@@ -54,6 +58,7 @@ Last reviewed: 2026-12-08. This is a curated map of original sources, not every 
 | [QuTiP documentation](https://qutip.org/docs/latest/) | I–A / Reading | States, operators, solvers, and open systems. |
 | [QuTiP tutorials](https://qutip.org/qutip-tutorials/) | I–A / Reading | Notebook examples for dynamics and control. |
 | [NVIDIA CUDA-Q: first kernel](https://nvidia.github.io/cuda-quantum/latest/using/basics/run_kernel.html) | I / Reading | Python or C++ kernels; GPU optional for the basic example. |
+| [Yao.jl](https://github.com/QuantumBFS/Yao.jl) | I / Reading | Explore circuit design in Julia; requires familiarity with Julia. |
 
 ## Algorithms and theory
 
@@ -63,6 +68,18 @@ Last reviewed: 2026-12-08. This is a curated map of original sources, not every 
 | [IBM course catalog](https://quantum.cloud.ibm.com/learning/en/courses) | B–A / Reading | Find current algorithm courses. |
 | [Caltech Quantum Computation course](https://preskill.caltech.edu/ph219/ph219_2026.html) | A / Reading | Deeper lecture material and theory. |
 | [OpenQASM 3 specification](https://openqasm.com/versions/3.0/intro.html) | A / Reading | Precise program and classical-control semantics. |
+| [Quantum Algorithm Zoo](https://quantumalgorithmzoo.org/) | I–A / Reading | Look up algorithm families and original references; it is an index, not a coding course. |
+
+## Compilation and simulation at scale
+
+| Resource | Level / access | Use it for |
+| --- | --- | --- |
+| [IBM: Introduction to transpilation](https://quantum.cloud.ibm.com/docs/en/qiskit/transpile) | I / Reading | See how circuits are rewritten for device connectivity and native gates. |
+| [pytket compilation passes](https://docs.quantinuum.com/tket/user-guide/examples/circuit_compilation/compilation_example.html) | I–A / Reading | Compare optimization passes and inspect compiled circuits. |
+| [Google qsim sample applications](https://quantumai.google/qsim/usage) | A / Reading | Explore large circuit simulation examples and implementation choices. |
+| [NVIDIA cuQuantum overview](https://docs.nvidia.com/cuda/cuquantum/latest/overview.html) | A / Reading | Understand accelerated state-vector and tensor-network simulation; GPU requirements apply to execution. |
+
+Compiler and simulator benchmarks depend on hardware, circuit structure, precision, and memory. Record these before comparing tools.
 
 ## Hardware and noise
 
@@ -72,10 +89,30 @@ Last reviewed: 2026-12-08. This is a curated map of original sources, not every 
 | [Cirq Quantum Virtual Machine](https://quantumai.google/cirq/simulate/quantum_virtual_machine) | A / Reading | Device-like simulation and calibration data. |
 | [IBM local simulators](https://quantum.cloud.ibm.com/docs/en/guides/local-simulators) | I / Reading | Choose local simulation before remote hardware. |
 | [Braket simulator comparison](https://docs.aws.amazon.com/braket/latest/developerguide/choose-a-simulator.html) | I / Reading; Cloud for jobs | Match simulator to task and limits. |
+| [Mitiq: Zero-Noise Extrapolation](https://mitiq.readthedocs.io/en/stable/guide/zne.html) | I–A / Reading | Learn a specific error-mitigation method and its assumptions. |
 
 See also the [Qiskit tutorials](#sdks-and-simulators) for hardware workflows.
 
 For a benchmark, record circuit, shots, device or simulator, noise model, transpilation settings, runtime definition, and a comparable classical baseline. A small demonstration does not establish quantum advantage.
+
+## Hardware modalities
+
+These tools model different physical implementations. Their programming models are not interchangeable with gate-circuit SDKs.
+
+| Resource | Level / access | Use it for |
+| --- | --- | --- |
+| [Bloqade](https://bloqade.quera.com/) | I–A / Reading | Explore QuEra's neutral-atom programming stack. |
+| [Pulser programming tutorial](https://pulser.readthedocs.io/en/stable/tutorials/creating.html) | I / Reading; Cloud optional | Build and locally simulate neutral-atom pulse sequences. |
+| [Perceval optical-circuit tutorial](https://perceval.quandela.net/docs/v1.3/notebooks/Circuit_Tutorial.html) | I–A / Reading | Construct discrete-variable photonic circuits. |
+
+## Annealing and optimization
+
+Quantum annealing has a different programming model from gate-based circuits. Compare it with classical optimization on the same formulated problem.
+
+| Resource | Level / access | Use it for |
+| --- | --- | --- |
+| [D-Wave Ocean SDK](https://docs.dwavequantum.com/en/latest/ocean/index.html) | I / Reading; Cloud optional | Formulate binary quadratic models and explore local samplers. |
+| [D-Wave Ocean installation](https://docs.dwavequantum.com/en/latest/ocean/install.html) | B–I / Reading | Set up the SDK before following optimization examples. |
 
 ## Error correction
 
@@ -84,6 +121,7 @@ For a benchmark, record circuit, shots, device or simulator, noise model, transp
 | [IBM: Foundations of Quantum Error Correction](https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/index) | I–A / Reading | Codes, syndrome measurements, and fault tolerance. |
 | [Stim](https://github.com/quantumlib/Stim/blob/main/README.md) | A / Reading | Stabilizer simulation and detector error models. |
 | [PyMatching](https://github.com/oscarhiggott/PyMatching) | A / Reading | Decode syndrome data with minimum-weight matching. |
+| [qecsim](https://qecsim.github.io/) | A / Reading | Compare stabilizer codes, error models, and decoders in simulation. |
 
 For fault-tolerant projections, see [cloud and resource estimation](#cloud-and-resource-estimation).
 
@@ -123,8 +161,18 @@ See [OpenQASM 3](#algorithms-and-theory), the [Q# exercise](#courses-and-exercis
 | [Amazon Braket cost tracking](https://docs.aws.amazon.com/braket/latest/developerguide/braket-pricing.html) | I / Reading | Check billing guidance before jobs. |
 | [Microsoft hybrid computing concepts](https://learn.microsoft.com/en-us/azure/quantum/hybrid-computing-concepts) | I / Reading | Classical and quantum control models. |
 | [Microsoft Resource Estimator](https://learn.microsoft.com/en-us/azure/quantum/quickstart-microsoft-resources-estimator) | A / Reading | Estimates, not hardware benchmarks. |
+| [Rigetti QCS getting started](https://docs.rigetti.com/qcs/getting-started) | I / Reading; Cloud for QPU jobs | Learn the account and execution path for Rigetti hardware. |
 
 For IBM execution concepts, see the [Qiskit guides](#sdks-and-simulators).
+
+## Quantum networks
+
+Network simulators help explore protocols and distributed behavior; they do not reproduce every physical-network constraint.
+
+| Resource | Level / access | Use it for |
+| --- | --- | --- |
+| [SimulaQron getting started](https://softwarequtech.github.io/SimulaQron/GettingStarted.html) | I–A / Reading | Build a first simulated quantum-network application. |
+| [QuNetSim documentation](https://tqsd.github.io/QuNetSim/) | I–A / Reading | Model hosts, channels, and protocol behavior in a network simulator. |
 
 ## Research and community
 
