@@ -33,7 +33,7 @@ You need basic Python and a little linear algebra (vectors, matrices, complex nu
 - **QuTiP:** open quantum systems and physics simulation.
 - **Amazon Braket:** cloud access to simulators and multiple hardware providers; check AWS billing before use.
 
-Links to official documentation and guided exercises are in [RESOURCES.md](RESOURCES.md). Tool choice is a learning preference, not an endorsement.
+Links to official documentation and guided exercises are in [RESOURCES.md](RESOURCES.md). For noise, error correction, program formats, and resource estimation, use [advanced developer tracks](ADVANCED.md). Tool choice is a learning preference, not an endorsement.
 
 ## Contribute
 
