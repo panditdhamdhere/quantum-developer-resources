@@ -1,0 +1,25 @@
+name: Validate guide
+
+on:
+  pull_request:
+  schedule:
+    - cron: '17 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Run example tests
+        run: python3 -m unittest discover -s tests
+      - name: Check local Markdown links
+        run: python3 scripts/check_links.py
+      - name: Probe external links on the weekly run
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: python3 scripts/check_links.py --external
