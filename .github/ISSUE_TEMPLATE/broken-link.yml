@@ -1,0 +1,17 @@
+name: Report a broken link
+description: Help us repair an outdated or unavailable resource.
+title: "Broken link: "
+body:
+  - type: input
+    id: url
+    attributes:
+      label: URL or resource title in the guide
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Include an error code or replacement URL if you have one.
+    validations:
+      required: true

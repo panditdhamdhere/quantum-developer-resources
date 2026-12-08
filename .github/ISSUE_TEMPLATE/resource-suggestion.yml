@@ -1,0 +1,48 @@
+name: Suggest a learning resource
+description: Propose a course, tool, paper index, or exercise for the guide.
+title: "Resource: "
+body:
+  - type: input
+    id: url
+    attributes:
+      label: Canonical URL
+      placeholder: https://example.org/resource
+    validations:
+      required: true
+  - type: input
+    id: title
+    attributes:
+      label: Resource title and publisher
+    validations:
+      required: true
+  - type: dropdown
+    id: level
+    attributes:
+      label: Intended level
+      options:
+        - Beginner
+        - Intermediate
+        - Advanced
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What can a learner do after using it?
+      description: One or two specific sentences are enough.
+    validations:
+      required: true
+  - type: textarea
+    id: access
+    attributes:
+      label: Prerequisites and access
+      description: Include required background, accounts, payment, hardware access, and known restrictions.
+    validations:
+      required: true
+  - type: input
+    id: checked
+    attributes:
+      label: Date you checked the URL
+      placeholder: YYYY-MM-DD
+    validations:
+      required: true
